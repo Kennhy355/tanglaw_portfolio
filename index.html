@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NSTP | TANGLAW 101 Digital Portfolio</title>
+<meta name="claude:search" content="A personal NSTP and TANGLAW 101 digital portfolio with a left sidebar menu, a cover, Week 1 to Week 7 output sections with photo galleries, a reflective essay and a class memories gallery. Flat navy, blue and yellow design with a dark mode toggle.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--panel:#f2f6fb;--ink:#0e1320;--mute:#586277;--line:#dde4ee;--blue:#1b3a9e;--navy:#0f1f5c;--yellow:#ffd21f;--sky:#e6f1fc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0c101a;--panel:#141a29;--ink:#eef1f7;--mute:#98a2b8;--line:#262f45;--blue:#8fb0ff;--navy:#091030;--sky:#17223b}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'Hanken Grotesk',system-ui,sans-serif}
+h1,h2,h3,.big,.brand{font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif}
+.side{position:fixed;top:0;left:0;bottom:0;width:250px;background:var(--navy);color:#fff;padding:30px 20px 24px;display:flex;flex-direction:column;overflow-y:auto;z-index:10}
+.brand{font-weight:800;font-size:22px;line-height:1.1;color:#fff;text-decoration:none;margin:0 0 30px 12px;display:block}
+.brand i{display:block;width:34px;height:5px;background:var(--yellow);margin-top:12px}
+.side nav a{display:block;color:#b4c2ee;text-decoration:none;font-weight:600;font-size:15.5px;padding:7px 12px;border-left:3px solid transparent;transition:color .2s,background .2s,border-color .2s}
+.side nav a:hover{color:#fff}
+.side nav a.on{color:#fff;border-left-color:var(--yellow)}
+.subs{margin:2px 0 6px 12px}
+.subs a{font-size:14px!important;padding:4px 12px!important;font-weight:500!important}
+#theme{margin-top:auto;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:6px;padding:9px 12px;font:600 14px 'Hanken Grotesk',sans-serif;cursor:pointer;transition:background .2s,color .2s}
+#theme:hover{background:var(--yellow);border-color:var(--yellow);color:#000}
+.wrap{margin-left:250px;padding:0 clamp(20px,5vw,64px);max-width:1150px}
+.row{display:grid;grid-template-columns:170px 1fr;gap:20px 40px;padding:72px 0;border-top:1px solid var(--line)}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:block}
+.hero{padding:9vh 0 52px}
+.hero .lbl{color:var(--blue)}
+h1{font-weight:800;font-size:clamp(40px,6.4vw,84px);line-height:.98;letter-spacing:-.035em;margin:16px 0 0}
+h1 span{color:var(--blue)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:52px}
+.who div{border-top:1px solid var(--line);padding-top:12px}
+.who b{display:block;font-size:20px;font-weight:700;margin-top:2px}
+h2{font-weight:800;font-size:clamp(26px,3.6vw,38px);line-height:1.12;letter-spacing:-.025em;margin:0 0 10px}
+p{margin:0 0 14px}
+.mute{color:var(--mute)}
+.chips{display:none;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips a{border:1px solid var(--line);border-radius:6px;padding:5px 13px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14.5px;transition:background .2s,color .2s,border-color .2s}
+.chips a:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+:root[data-theme="dark"] .chips a:hover{color:#000}
+.week .lab{position:sticky;top:20px;align-self:start}
+.big{display:block;font-weight:800;font-size:60px;line-height:1;letter-spacing:-.04em;color:var(--blue);margin:2px 0 8px}
+.cnt{display:block;font-size:14.5px;font-weight:600}
+.of{display:none;font-size:13px;color:var(--mute);margin-top:2px}
+.edit{border:1px solid transparent;border-radius:6px;padding:9px 12px;outline:none;cursor:text;transition:border-color .2s,background .2s}
+.edit:hover{border-color:var(--line)}
+.edit:focus{border-color:var(--blue);background:var(--sky)}
+.edit:empty:before{content:attr(data-ph);color:#8f99ab;font-weight:400}
+.ttl{font:800 26px/1.2 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.desc{margin:0 0 22px;min-height:50px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px 18px}
+figure{margin:0;position:relative}
+figure img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;background:var(--panel);border-radius:6px;cursor:zoom-in;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+figure:hover img{transform:scale(1.04)}
+figure:active img{transform:scale(.99)}
+figcaption{font-size:14.5px;color:var(--mute);margin-top:8px;padding:5px 8px;border-radius:6px;min-height:32px;outline:none;transition:background .2s}
+figcaption:hover,figcaption:focus{background:var(--panel)}
+figcaption:empty:before{content:attr(data-ph);color:transparent}
+figure:hover figcaption:empty:before,figcaption:focus:empty:before{color:#8f99ab}
+.rm{position:absolute;top:8px;right:8px;background:#fff;color:#111;border:0;border-radius:6px;font:700 12.5px 'Hanken Grotesk',sans-serif;padding:5px 10px;cursor:pointer;z-index:2;transition:background .2s}
+.rm:hover{background:var(--yellow)}
+.add{margin-top:22px;background:none;color:var(--blue);border:1px solid var(--blue);border-radius:6px;padding:9px 18px;cursor:pointer;font:700 15px 'Hanken Grotesk',sans-serif;transition:opacity .2s,transform .2s}
+:root[data-theme="dark"] .add:hover{color:#000}
+.add:hover{background:var(--blue);color:#fff}
+.add:active{opacity:.85}
+.tile{aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px dashed #b3bfd4;border-radius:6px;background:none;color:var(--mute);font:600 14.5px 'Hanken Grotesk',sans-serif;cursor:pointer;transition:border-color .25s,color .25s,background .25s}
+.tile b{font-size:30px;font-weight:500;line-height:1}
+.tile:hover{border-color:var(--blue);color:var(--blue);background:var(--sky)}
+.eb{position:fixed;right:14px;bottom:14px;background:var(--yellow);color:#000;font:700 12px 'Hanken Grotesk',sans-serif;padding:5px 12px;border-radius:6px;z-index:30}
+body:not(.editing) [data-k]:empty,body:not(.editing) figcaption:empty,body:not(.editing) .hint{display:none}
+body:not(.editing) .edit{border-color:transparent;background:none;cursor:default}
+.empty{background:var(--panel);border-radius:6px;padding:26px;color:var(--mute);text-align:center;font-size:15px}
+.essay .edit{min-height:360px;font-size:18.5px;line-height:1.85;white-space:pre-wrap;max-width:700px}
+.hint{color:var(--mute);font-size:15.5px;max-width:700px}
+.week .grid{grid-template-columns:minmax(0,560px)}
+.week figure img{aspect-ratio:auto;height:auto;max-height:75vh;object-fit:contain}
+.mem .grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+footer{margin-left:250px;padding:26px clamp(20px,5vw,64px) 60px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:14.5px}
+footer a{color:var(--ink);font-weight:600;text-decoration:none}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(8,10,18,.95);display:none;align-items:center;justify-content:center;overflow:hidden}
+#lb.on{display:flex}
+#lb img{max-width:96vw;max-height:88vh;object-fit:contain;touch-action:none;user-select:none;-webkit-user-drag:none;cursor:grab;transform-origin:center}
+#lb .bar{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;display:flex;gap:8px}
+#lb .bar button{background:#fff;color:#111;border:0;border-radius:6px;min-width:44px;height:44px;padding:0 16px;font:700 16px 'Hanken Grotesk',sans-serif;cursor:pointer;transition:background .2s}
+#lb .bar button:hover{background:var(--yellow)}
+#lb .tip{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);left:0;right:0;text-align:center;color:#9aa3b5;font-size:13.5px;pointer-events:none}
+@media (max-width:860px){
+ .side{position:sticky;top:0;bottom:auto;width:auto;flex-direction:row;align-items:center;gap:6px;padding:10px 14px;overflow-x:auto;overflow-y:hidden}
+ .brand{margin:0 10px 0 0;font-size:15px;white-space:nowrap}.brand i{display:none}
+ .side nav{display:flex;gap:2px}.side nav a{white-space:nowrap;border-left:0;border-bottom:3px solid transparent;padding:6px 10px;font-size:14.5px}
+ .side nav a.on{border-bottom-color:var(--yellow)}
+ .subs{display:none}#theme{margin:0 0 0 auto;white-space:nowrap}
+ .wrap,footer{margin-left:0}
+ .chips{display:flex}
+ .row{grid-template-columns:1fr;padding:44px 0}
+ .week .lab{position:static;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.big{font-size:52px;margin:0}
+ .scrolly{scroll-margin-top:70px}
+}
+@media print{.side,.add,.tile,.rm,.chips,.empty,.hint{display:none}.wrap,footer{margin-left:0}.edit{border-color:transparent}.edit:empty:before,figcaption:empty:before{content:""}.row{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<aside class="side">
+  <a class="brand" href="#top">NSTP<br>TANGLAW 101<i></i></a>
+  <nav id="nav">
+    <a href="#top" data-s="top">Cover</a>
+    <a href="#weekly" data-s="weekly">Weekly Portfolio</a>
+    <div class="subs" id="subs"></div>
+    <a href="#reflection" data-s="reflection">Reflection</a>
+    <a href="#memories" data-s="memories">Class Memories</a>
+  </nav>
+  <button id="theme" aria-label="Toggle dark mode">Dark mode</button>
+</aside>
+
+<div class="wrap">
+  <header class="hero" id="top">
+    <h1><span>NSTP | TANGLAW 101</span><br>Digital Portfolio</h1>
+    <div class="who">
+      <div><span class="lbl">Full name</span><b>Jianrie Kenn C. Doliguez</b></div>
+      <div><span class="lbl">Grade &amp; section</span><b>1.3 BSIT</b></div>
+      <div><span class="lbl">AY</span><b>2026-2027</b></div>
+      <div><span class="lbl">Teacher</span><b>Vanessa Mae Forte Torno</b></div>
+    </div>
+  </header>
+
+  <section class="row">
+    <div><span class="lbl">My journey</span></div>
+    <div>
+      <h2>What this portfolio about</h2>
+      <p class="mute" style="max-width:620px">My outputs from NSTP and TANGLAW 101, arranged week by week, together with photos from class and a reflection on what I learned along the way.</p>
+    </div>
+  </section>
+
+  <section class="row scrolly" id="weekly">
+    <div><span class="lbl">The collection</span></div>
+    <div>
+      <h2>Weekly portfolio</h2>
+      <p class="mute" style="max-width:620px">Week 1 to Week 7, in order.</p>
+      <div class="chips" id="chips"></div>
+    </div>
+  </section>
+
+  <div id="weeksbox"></div>
+
+  <section class="row essay" id="reflection">
+    <div><span class="lbl">Reflection</span></div>
+    <div>
+      <h2>Reflective essay</h2>
+      <p class="hint noprint">Tap the box and write in paragraphs: your realizations, challenges, meaningful experiences, and the lessons you will carry into daily life and your community. Use your own words.</p>
+      <div class="edit" contenteditable data-k="essay" data-ph="Start writing your reflection here…"></div>
+    </div>
+  </section>
+
+  <section class="row mem" id="memories">
+    <div><span class="lbl">Moments to remember</span></div>
+    <div>
+      <h2>Class memories</h2>
+      <div class="edit desc" contenteditable data-k="out-mem" data-ph="Short note about these memories…"></div>
+      <div class="grid" data-grid="mem"></div>
+      <input type="file" accept="image/*" multiple hidden data-in="mem">
+    </div>
+  </section>
+</div>
+
+<footer><span>NSTP | TANGLAW 101 · Jianrie Kenn C. Doliguez · 1.3 BSIT</span><a href="#top">Back to top ↑</a></footer>
+
+<script>
+let EDIT=false;try{if(location.hash==='#edit')sessionStorage.setItem('pf:edit','1');EDIT=sessionStorage.getItem('pf:edit')==='1'}catch(e){EDIT=location.hash==='#edit'}
+document.body.classList.toggle('editing',EDIT);
+const weeks=[1,2,3,4,5,6,7],pad=n=>String(n).padStart(2,'0');
+
+/* ============================================================
+   YOUR CONTENT  –  fill this in, save, and the page shows it to everyone.
+   photo: path to your image, e.g. 'images/week1.jpg', or a list for several: ['images/week6a.jpg','images/week6b.jpg'] (put the images folder next to this file)
+   caption is optional. Leave '' to skip anything.
+   ============================================================ */
+const CONTENT={
+  essay:`My experience in TANGLAW 101 was a good learning experience for me. Throughout the weeks, marami akong natutunan na hindi lang magagamit sa school kundi pati na rin sa everyday life ko. We had different activities and discussions that helped me understand the lessons better. May mga activities na madali lang, pero may iba rin na challenging, especially kapag maraming requirements na kailangang tapusin.
+
+As a student, I sometimes struggle with managing my time and finishing all my schoolwork. But through this subject, natutunan ko na importante ang pagiging responsible, patient, and hardworking. Natutunan ko rin ang importance of respecting other people, listening to their opinions, and cooperating with my classmates during activities.
+
+One thing I realized from this subject is that being a good person doesn't always mean doing something big. Even simple actions like helping others, respecting people, following rules, and being kind can make a difference. Narealize ko rin na lahat tayo ay may responsibility sa community, kahit sa simpleng paraan lang.
+
+Overall, I am thankful for the lessons and experiences I gained from TANGLAW 101. Hindi lang ako natuto through our lessons and activities, but I also learned things that I can apply in my daily life. I know that I still have a lot to learn, but I will try my best to practice the good values that this subject has taught me. For me, the most important lesson is that becoming a better person starts with our own actions and how we treat other people.`,   // write your essay between the backticks; leave a blank line between paragraphs
+  weeks:{
+    1:{title:'',outputs:'No outputs, having an orientation during this day',photo:'',caption:''},
+    2:{title:'',outputs:'',photo:'photo11.png',caption:''},
+    3:{title:'',outputs:'',photo:'week3.png',caption:''},
+    4:{title:'',outputs:'',photo:['week4_1.png','week4_2.png'],caption:''},
+    5:{title:'',outputs:'',photo:'week 5.png',caption:''},
+    6:{title:'',outputs:'',photo:['week6_1.png','week6_2.png'],caption:''},
+    7:{title:'',outputs:'',photo:['week7_1.png','week7_2.png'],caption:''}
+  },
+  memories:{note:'',photos:['memorie_tanglaw1.jpeg','memorie_tanglaw2.jpeg']}   // photos: ['images/m1.jpg','images/m2.jpg'] or [{src:'images/m1.jpg',caption:'Group work'}]
+};
+/* ===================== end of your content ===================== */
+const STATIC_TEXT={essay:CONTENT.essay,'out-mem':CONTENT.memories.note};
+const STATIC=[];
+weeks.forEach(w=>{const c=CONTENT.weeks[w]||{};STATIC_TEXT['ttl-w'+w]=c.title;STATIC_TEXT['out-w'+w]=c.outputs;[].concat(c.photo||[]).forEach((p,n)=>{const o=typeof p==='string'?{src:p,cap:n===0?(c.caption||''):''}:{src:p.src,cap:p.caption||''};STATIC.push({id:'s-w'+w+'-'+n,sec:'w'+w,src:o.src,cap:o.cap,t:n,static:true})})});
+(CONTENT.memories.photos||[]).forEach((p,n)=>{const o=typeof p==='string'?{src:p}:p;STATIC.push({id:'s-mem-'+n,sec:'mem',src:o.src,cap:o.caption||'',t:n,static:true})});
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let mem=[],db=null;
+const open=new Promise(res=>{try{const r=indexedDB.open('nstp-portfolio',1);r.onupgradeneeded=()=>r.result.createObjectStore('p',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
+const st=m=>db.transaction('p',m).objectStore('p');
+const all=()=>db?new Promise(r=>{const q=st('readonly').getAll();q.onsuccess=()=>r(q.result);q.onerror=()=>r([])}):Promise.resolve(mem);
+const put=o=>{if(!db){mem=mem.filter(x=>x.id!==o.id).concat(o);return}try{st('readwrite').put(o)}catch(e){}};
+const del=id=>{if(!db){mem=mem.filter(x=>x.id!==id);return}try{st('readwrite').delete(id)}catch(e){}};
+
+document.getElementById('subs').innerHTML=weeks.map(w=>`<a href="#week-${w}" data-s="week-${w}">Week ${w}</a>`).join('');
+document.getElementById('chips').innerHTML=weeks.map(w=>`<a href="#week-${w}">Week ${w}</a>`).join('');
+document.getElementById('weeksbox').innerHTML=weeks.map(w=>`
+<section class="row week" id="week-${w}"><aside class="lab"><span class="lbl">Week</span><span class="big">${pad(w)}</span><span class="cnt" data-cnt="w${w}">No outputs yet</span><span class="of">${pad(w)} / 07</span></aside>
+<div><div class="edit ttl" contenteditable data-k="ttl-w${w}" data-ph="Topic of the week"></div>
+<div class="edit desc" contenteditable data-k="out-w${w}" data-ph="List what you submitted this week…"></div>
+<div class="grid" data-grid="w${w}"></div>
+<input type="file" accept="image/*" hidden data-in="w${w}"></div></section>`).join('');
+
+document.querySelectorAll('[data-k]').forEach(el=>{
+  const v=STATIC_TEXT[el.dataset.k]||ls.get('pf:'+el.dataset.k);if(v)el.textContent=v;
+  el.addEventListener('input',()=>ls.set('pf:'+el.dataset.k,el.innerText));
+  el.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))});
+});
+
+if(!EDIT)document.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
+if(EDIT){const b=document.createElement('div');b.className='eb';b.textContent='Edit mode';document.body.appendChild(b)}
+const root=document.documentElement,tb=document.getElementById('theme');
+function setTheme(t){root.dataset.theme=t;tb.textContent=t==='dark'?'Light mode':'Dark mode';ls.set('pf:theme',t)}
+setTheme(ls.get('pf:theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+tb.onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
+
+function render(items){
+  document.querySelectorAll('[data-grid]').forEach(g=>{
+    const k=g.dataset.grid,list=items.filter(i=>i.sec===k).sort((a,b)=>a.t-b.t);
+    const c=document.querySelector('[data-cnt="'+k+'"]');if(c)c.textContent=list.length?list.length+(list.length>1?' outputs included':' output included'):'No outputs yet';
+    g.innerHTML='';
+    list.forEach(i=>{
+      const f=document.createElement('figure');
+      f.innerHTML='<img alt=""><button class="rm">Remove</button><figcaption data-ph="Tap to add caption"></figcaption>';
+      const im=f.querySelector('img');im.src=i.src;im.onclick=()=>openLB(i.src);
+      const c2=f.querySelector('figcaption');if(EDIT&&!i.static)c2.contentEditable='true';c2.textContent=i.cap||'';
+      c2.addEventListener('blur',()=>{i.cap=c2.innerText.trim();put(i)});
+      const rb=f.querySelector('.rm');
+      if(!EDIT||i.static)rb.remove();else rb.onclick=()=>{if(f.dataset.sure){del(i.id);items.splice(items.indexOf(i),1);render(items)}else{f.dataset.sure=1;rb.textContent='Sure?';setTimeout(()=>{delete f.dataset.sure;rb.textContent='Remove'},3000)}};
+      g.appendChild(f);
+    });
+    const nt=!EDIT?0:(k==='mem'||!list.length)?1:0;for(let q=0;q<nt;q++){const t=document.createElement('button');t.className='tile';t.innerHTML='<b>+</b>Add photo';t.onclick=()=>document.querySelector('[data-in="'+k+'"]').click();g.appendChild(t)}
+  });
+}
+function shrink(file){return new Promise(res=>{const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const m=1600,r=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*r;c.height=im.height*r;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.85))};
+  im.onerror=()=>res(null);im.src=u})}
+
+const lb=document.createElement('div');lb.id='lb';
+lb.innerHTML='<img alt="" draggable="false"><div class="bar"><button data-z="out" aria-label="Zoom out">−</button><button data-z="in" aria-label="Zoom in">+</button><button data-z="fit">Reset</button><button data-z="x">Close</button></div><div class="tip">Scroll or pinch to zoom · drag to move · double-click to zoom</div>';
+document.body.appendChild(lb);
+const li=lb.querySelector('img');let sc=1,panX=0,panY=0,d0=0,s0=1;const pts=new Map();
+const ap=()=>{li.style.transform='translate('+panX+'px,'+panY+'px) scale('+sc+')'};
+const zoom=f=>{sc=Math.min(8,Math.max(1,sc*f));if(sc===1){panX=panY=0}ap()};
+function openLB(src){li.src=src;sc=1;panX=panY=0;ap();lb.classList.add('on');document.body.style.overflow='hidden'}
+function closeLB(){lb.classList.remove('on');document.body.style.overflow=''}
+lb.addEventListener('click',e=>{const z=e.target.dataset&&e.target.dataset.z;if(z==='in')zoom(1.4);else if(z==='out')zoom(1/1.4);else if(z==='fit'){sc=1;panX=panY=0;ap()}else if(z==='x'||e.target===lb)closeLB()});
+lb.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15)},{passive:false});
+li.addEventListener('dblclick',()=>{if(sc>1){sc=1;panX=panY=0}else sc=2.5;ap()});
+li.addEventListener('pointerdown',e=>{li.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const[a,b]=[...pts.values()];d0=Math.hypot(a[0]-b[0],a[1]-b[1]);s0=sc}});
+li.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const[a,b]=[...pts.values()];sc=Math.min(8,Math.max(1,s0*Math.hypot(a[0]-b[0],a[1]-b[1])/d0));if(sc===1){panX=panY=0}}else if(sc>1){panX+=e.clientX-p[0];panY+=e.clientY-p[1]}ap()});
+['pointerup','pointercancel'].forEach(t=>li.addEventListener(t,e=>pts.delete(e.pointerId)));
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLB();else if(e.key==='+'||e.key==='=')zoom(1.4);else if(e.key==='-')zoom(1/1.4)});
+
+open.then(async d=>{db=d;let items=STATIC.concat((await all()).filter(x=>x.sec==='mem'||!STATIC.some(y=>y.sec===x.sec)));render(items);
+  document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>document.querySelector('[data-in="'+b.dataset.add+'"]').click());
+  document.querySelectorAll('[data-in]').forEach(inp=>inp.onchange=async()=>{
+    for(const f of (inp.dataset.in==='mem'?[...inp.files]:[...inp.files].slice(0,1))){const src=await shrink(f);if(!src)continue;const o={id:Date.now()+'-'+Math.random().toString(36).slice(2,7),sec:inp.dataset.in,src,cap:'',t:Date.now()};items.push(o);put(o)}
+    inp.value='';render(items)});
+});
+
+const links=[...document.querySelectorAll('.side nav a')];
+const ids=['top','weekly',...weeks.map(w=>'week-'+w),'reflection','memories'];
+let lock=0;
+const setOn=id=>links.forEach(a=>a.classList.toggle('on',a.dataset.s===id));
+function spy(){if(Date.now()<lock)return;const y=innerHeight*.35;let cur='top';
+  for(const id of ids){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=y)cur=id}
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-6)cur='memories';
+  setOn(cur)}
+addEventListener('scroll',()=>requestAnimationFrame(spy),{passive:true});
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const id=a.getAttribute('href').slice(1),el=document.getElementById(id);if(!el)return;
+  e.preventDefault();setOn(id);lock=Date.now()+1000;setTimeout(spy,1050);
+  el.scrollIntoView({behavior:'smooth',block:'start'})}));
+spy();
+</script>
+</body>
+</html>
